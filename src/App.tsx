@@ -14,7 +14,13 @@ function readInitialJoinCode(): string | null {
     const params = new URLSearchParams(window.location.search);
     const join = params.get('join') || params.get('room') || params.get('controller');
     if (join) return join.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
-    if (window.location.pathname.startsWith('/controller')) return '';
+    if (
+      params.has('join') ||
+      params.has('controller') ||
+      window.location.pathname.startsWith('/controller')
+    ) {
+      return '';
+    }
     return null;
   } catch {
     return null;

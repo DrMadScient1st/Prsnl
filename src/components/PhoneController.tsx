@@ -10,10 +10,6 @@ interface PhoneControllerProps {
 
 const DEVICE_ID_KEY = 'couchbox_device_id';
 const PLAYER_NAME_KEY = 'couchbox_player_name';
-const ICE_SERVERS = [
-  { urls: 'stun:stun.l.google.com:19302' },
-  { urls: 'stun:stun1.l.google.com:19302' },
-];
 
 function getOrCreateDeviceId(): string {
   try {
@@ -333,10 +329,9 @@ export function PhoneController({ initialRoom }: PhoneControllerProps) {
           setErrorMsg('Connection interrupted. Retrying…');
         };
       } else {
-        // Direct WebRTC P2P mode (works on Vercel, GitHub Pages, Netlify, and everywhere with zero backend!)
+        // Direct WebRTC P2P mode with PeerJS default STUN + TURN servers
         const peer = new Peer({
           debug: 0,
-          config: { iceServers: ICE_SERVERS },
         });
         peerRef.current = peer;
 

@@ -112,6 +112,12 @@ export function PairModal({
               </a>
             </div>
 
+            {joinUrl && (
+              <div className="text-[11px] font-mono-tabular text-[#9AA5B4] bg-[#0B0F14] border border-white/[0.06] rounded-lg px-3 py-2 break-all select-all">
+                {joinUrl}
+              </div>
+            )}
+
             {isPrivatePreview && (
               <div className="rounded-xl bg-[#F5B73B]/10 border border-[#F5B73B]/30 p-3.5 text-xs leading-relaxed text-[#F4F1EA]">
                 <div className="font-semibold text-[#F5B73B] flex items-center gap-1.5 mb-1">

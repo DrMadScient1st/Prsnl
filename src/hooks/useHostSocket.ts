@@ -28,11 +28,6 @@ interface P2PPlayerRecord {
   conn: DataConnection | null;
 }
 
-const ICE_SERVERS = [
-  { urls: 'stun:stun.l.google.com:19302' },
-  { urls: 'stun:stun1.l.google.com:19302' },
-];
-
 function createEmptyInputs(): ControllerInput[] {
   return [
     { ...EMPTY_INPUT },
@@ -237,9 +232,9 @@ export function useHostSocket(options?: UseHostSocketOptions) {
       setTransport('p2p');
 
       const peerId = roomToPeerId(codeAttempt);
+      // Use PeerJS default STUN + TURN servers so phones on cellular or strict Wi-Fi routers connect reliably
       const peer = new Peer(peerId, {
         debug: 0,
-        config: { iceServers: ICE_SERVERS },
       });
       peerRef.current = peer;
 
