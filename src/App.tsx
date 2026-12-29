@@ -40,6 +40,8 @@ function HostApp() {
     roomCode,
     joinUrl,
     isPrivatePreview,
+    transport,
+    connected,
     lanUrls,
     players,
     connectedCount,
@@ -127,6 +129,8 @@ function HostApp() {
           roomCode={roomCode}
           joinUrl={joinUrl}
           isPrivatePreview={isPrivatePreview}
+          transport={transport}
+          connected={connected}
           lanUrls={lanUrls}
           players={players}
           onKick={kickPlayer}
@@ -154,6 +158,8 @@ function HostApp() {
         roomCode={roomCode}
         joinUrl={joinUrl}
         isPrivatePreview={isPrivatePreview}
+        transport={transport}
+        connected={connected}
         lanUrls={lanUrls}
         players={players}
         onKick={kickPlayer}

@@ -10,6 +10,8 @@ interface PairModalProps {
   roomCode: string;
   joinUrl: string;
   isPrivatePreview: boolean;
+  transport: 'connecting' | 'ws' | 'p2p';
+  connected: boolean;
   lanUrls: string[];
   players: (PlayerSlot | null)[];
   onKick: (slot: number) => void;
@@ -21,6 +23,8 @@ export function PairModal({
   roomCode,
   joinUrl,
   isPrivatePreview,
+  transport,
+  connected,
   lanUrls,
   players,
   onKick,
@@ -75,6 +79,13 @@ export function PairModal({
               <div className="text-[11px] text-[#9AA5B4]">Room code</div>
               <div className="font-mono-tabular text-2xl font-bold tracking-[0.22em] text-[#F4F1EA]">
                 {roomCode || '····'}
+              </div>
+              <div className="text-[11px] text-[#9AA5B4] mt-1">
+                {!connected
+                  ? 'Opening room…'
+                  : transport === 'p2p'
+                  ? 'Direct P2P ready'
+                  : 'WebSocket ready'}
               </div>
             </div>
           </div>
