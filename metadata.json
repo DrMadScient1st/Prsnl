@@ -1,0 +1,6 @@
+{
+  "name": "Couchbox",
+  "description": "Shared-screen local multiplayer mini-game collection for Smart TV and laptop with ultra-low-latency phone console controllers via QR code.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
